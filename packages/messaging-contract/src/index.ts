@@ -1,6 +1,29 @@
 /** RabbitMQ exchange for all platform events. */
 export const PLATFORM_EXCHANGE = "platform.events" as const;
 
+/** Dead-letter exchange for failed consumer messages (nack/reject without requeue). */
+export const PLATFORM_DLX = "platform.dlx" as const;
+
+/** Suffix for the durable queue that receives dead-lettered messages from a consumer queue. */
+export function deadLetterQueueName(consumerQueue: string): string {
+  return `${consumerQueue}.dlq`;
+}
+
+/** Queue assert options for consumer queues that route poison/failed messages to a DLQ. */
+export function consumerQueueOptions(consumerQueue: string): {
+  durable: boolean;
+  arguments: Record<string, string>;
+} {
+  const dlq = deadLetterQueueName(consumerQueue);
+  return {
+    durable: true,
+    arguments: {
+      "x-dead-letter-exchange": PLATFORM_DLX,
+      "x-dead-letter-routing-key": dlq,
+    },
+  };
+}
+
 /** Routing key format: `{domain}.{action}` */
 export const RoutingKeys = {
   USER_REGISTERED: "user.registered",
@@ -90,3 +113,10 @@ export const Queues = {
 } as const;
 
 export type QueueName = (typeof Queues)[keyof typeof Queues];
+
+/** Consumer queues that should be declared with DLQ bindings (bootstrap + client). */
+export const CONSUMER_QUEUES_WITH_DLQ = [
+  Queues.WALLET_EVENTS,
+  Queues.GENERATION_WORKER,
+  Queues.NOTIFICATION_EVENTS,
+] as const;

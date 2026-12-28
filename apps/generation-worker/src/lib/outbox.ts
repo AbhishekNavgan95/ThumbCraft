@@ -8,6 +8,8 @@ import type { PrismaClient } from "../generated/prisma/client.js";
 
 const BATCH_SIZE = 50;
 const WARN_AFTER_ATTEMPTS = 20;
+/** Stop relay retries; row stays unpublished for manual replay (reset attempts or fix broker). */
+const MAX_PUBLISH_ATTEMPTS = 100;
 
 export interface OutboxDeps {
   prisma: PrismaClient;
@@ -29,7 +31,7 @@ export interface RelayResult {
  */
 export async function relayOutbox(deps: OutboxDeps): Promise<RelayResult> {
   const pending = await deps.prisma.generationOutbox.findMany({
-    where: { publishedAt: null },
+    where: { publishedAt: null, attempts: { lt: MAX_PUBLISH_ATTEMPTS } },
     orderBy: { createdAt: "asc" },
     take: BATCH_SIZE,
   });
@@ -62,7 +64,12 @@ export async function relayOutbox(deps: OutboxDeps): Promise<RelayResult> {
 
       failed += 1;
 
-      if (attempts >= WARN_AFTER_ATTEMPTS) {
+      if (attempts >= MAX_PUBLISH_ATTEMPTS) {
+        deps.logger.error(
+          { outboxId: row.id, jobId: row.jobId, attempts, err: error },
+          "generation outbox event exceeded max publish attempts — manual replay required",
+        );
+      } else if (attempts >= WARN_AFTER_ATTEMPTS) {
         deps.logger.warn(
           { outboxId: row.id, jobId: row.jobId, attempts, err: error },
           "generation outbox event is repeatedly failing to publish",
