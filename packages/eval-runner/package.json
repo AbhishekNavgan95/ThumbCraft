@@ -1,0 +1,38 @@
+{
+  "name": "@thumbcraft/eval-runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "thumbcraft-eval": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval:golden": "tsx src/cli.ts run",
+    "eval:case": "tsx src/cli.ts case",
+    "eval:pack": "tsx src/cli.ts pack",
+    "eval:report": "tsx src/cli.ts report",
+    "eval:review": "tsx src/cli.ts review",
+    "eval:judge": "tsx src/cli.ts judge"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.4"
+  }
+}

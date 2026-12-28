@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "name": "thumbcraft-golden",
+  "title": "ThumbCraft Golden Evaluation Set",
+  "description": "Representative thumbnail-generation scenarios covering preference assembly, text handling, face emphasis, style range, aspect ratios, color control, prompt enhancement, multi-turn continuity, reference-image editing, and composition. Automated validation checks structural output properties only; visual quality is evaluated separately through manual review.",
+  "casesDir": "cases"
+}

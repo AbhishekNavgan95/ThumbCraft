@@ -1,6 +1,7 @@
 {
   "id": "08-color-accent-not-wash",
-  "feature": "primaryColor accent rule (not full-frame tint)",
+  "title": "PrimaryColor accent rule (not full-frame tint)",
+  "category": "color-control",
   "prompt": "Finance explainer thumbnail: a calm professional woman holding a tablet that shows a rising chart, neutral office backdrop, daylight through blinds. The scene should feel trustworthy and real — not stylized into a monochrome color filter.",
   "preferences": {
     "niche": "Finance",
@@ -15,17 +16,25 @@
     "textStyle": "Modern",
     "textContent": "STOP THIS MISTAKE"
   },
-  "isFirstTurn": true,
-  "modelId": "gemini-3.1-flash-image",
+  "model": {
+    "providerModelId": "gemini-3.1-flash-image"
+  },
   "aspectRatio": "16:9",
   "resolution": "1K",
-  "checks": [
-    { "kind": "has_image_bytes" },
-    { "kind": "min_bytes", "value": 8000 },
-    { "kind": "aspect_ratio", "value": "16:9", "tolerance": 0.08 },
-    {
-      "kind": "human_glance",
-      "description": "Purple appears as accents (UI, clothing trim, highlights) — not a purple wash over the whole image"
-    }
-  ]
+  "validation": {
+    "expectedJobStatus": "captured",
+    "expectedMessageStatus": "completed",
+    "requireImageUrl": true,
+    "minBytes": 8000,
+    "requireDecodableImage": true,
+    "minWidth": 512,
+    "minHeight": 512,
+    "aspectRatioTolerance": 0.08,
+    "maxLatencyMs": 180000
+  },
+  "manualReview": {
+    "notes": [
+      "Purple appears as accents (UI, clothing trim, highlights) — not a purple wash over the whole image"
+    ]
+  }
 }

@@ -1,6 +1,7 @@
 {
   "id": "06-aspect-square-1x1",
-  "feature": "aspectRatio=1:1 (Instagram / feed square)",
+  "title": "AspectRatio=1:1 (Instagram / feed square)",
+  "category": "aspect-ratio",
   "prompt": "Square social thumbnail for a food reel cover: a towering smash burger mid-bite, cheese pull, sesame bun, steam rising. Center the burger; leave a little breathing room around it for mobile crop safety.",
   "preferences": {
     "niche": "Food",
@@ -13,17 +14,25 @@
     "faceEmphasis": "None",
     "includeText": "No"
   },
-  "isFirstTurn": true,
-  "modelId": "gemini-3.1-flash-image",
+  "model": {
+    "providerModelId": "gemini-3.1-flash-image"
+  },
   "aspectRatio": "1:1",
   "resolution": "1K",
-  "checks": [
-    { "kind": "has_image_bytes" },
-    { "kind": "min_bytes", "value": 6000 },
-    { "kind": "aspect_ratio", "value": "1:1", "tolerance": 0.05 },
-    {
-      "kind": "human_glance",
-      "description": "Clearly square composition; burger fills the frame without awkward letterboxing"
-    }
-  ]
+  "validation": {
+    "expectedJobStatus": "captured",
+    "expectedMessageStatus": "completed",
+    "requireImageUrl": true,
+    "minBytes": 6000,
+    "requireDecodableImage": true,
+    "minWidth": 512,
+    "minHeight": 512,
+    "aspectRatioTolerance": 0.05,
+    "maxLatencyMs": 180000
+  },
+  "manualReview": {
+    "notes": [
+      "Clearly square composition; burger fills the frame without awkward letterboxing"
+    ]
+  }
 }

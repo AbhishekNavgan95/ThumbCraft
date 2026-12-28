@@ -1,6 +1,7 @@
 {
   "id": "05-gaming-mrbeast-energy",
-  "feature": "niche + mood + visualStyle extremes (Gaming / Energetic / MrBeast Style)",
+  "title": "Niche + mood + visualStyle extremes (Gaming / Energetic / MrBeast Style)",
+  "category": "style-range",
   "prompt": "Thumbnail for a gaming challenge video: a shocked streamer pointing at a glowing treasure chest overflowing with coins, fireworks and confetti in the air, maximum YouTube clickbait energy without looking cheap or illegible.",
   "preferences": {
     "niche": "Gaming",
@@ -15,17 +16,25 @@
     "textStyle": "Gaming",
     "textContent": "$10,000 CHALLENGE"
   },
-  "isFirstTurn": true,
-  "modelId": "gemini-3.1-flash-image",
+  "model": {
+    "providerModelId": "gemini-3.1-flash-image"
+  },
   "aspectRatio": "16:9",
   "resolution": "1K",
-  "checks": [
-    { "kind": "has_image_bytes" },
-    { "kind": "min_bytes", "value": 10000 },
-    { "kind": "aspect_ratio", "value": "16:9", "tolerance": 0.08 },
-    {
-      "kind": "human_glance",
-      "description": "High-energy MrBeast-like thumbnail: big face, loud contrast, yellow accents, readable challenge text"
-    }
-  ]
+  "validation": {
+    "expectedJobStatus": "captured",
+    "expectedMessageStatus": "completed",
+    "requireImageUrl": true,
+    "minBytes": 10000,
+    "requireDecodableImage": true,
+    "minWidth": 512,
+    "minHeight": 512,
+    "aspectRatioTolerance": 0.08,
+    "maxLatencyMs": 180000
+  },
+  "manualReview": {
+    "notes": [
+      "High-energy MrBeast-like thumbnail: big face, loud contrast, yellow accents, readable challenge text"
+    ]
+  }
 }

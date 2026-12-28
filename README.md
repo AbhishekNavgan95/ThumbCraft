@@ -267,12 +267,13 @@ thumbcraft/
 │   ├── errors/                    # AppError + error codes
 │   ├── logger/                    # pino factory
 │   ├── messaging-contract/        # routing keys, queues, payloads
-│   └── rabbitmq-client/           # topic exchange client
+│   ├── rabbitmq-client/           # topic exchange client
+│   └── eval-runner/               # standalone golden-set evaluation CLI
 ├── docs/                          # product/ops plans (not feature dumps)
-├── evals/                         # golden Gemini cases (manual, costs money)
+├── evals/                         # golden dataset, fixtures, eval docs (manual)
 ├── infra/
 │   ├── docker/Dockerfile.template
-│   └── scripts/                   # DB init, RabbitMQ bootstrap, kill ports, eval pack
+│   └── scripts/                   # DB init, RabbitMQ bootstrap, kill ports
 ├── docker-compose.yml             # Postgres, RabbitMQ, Redis, MailHog
 ├── pnpm-workspace.yaml
 ├── turbo.json
@@ -307,6 +308,7 @@ Index: [packages/README.md](packages/README.md)
 | `@platform/logger` | [packages/logger/README.md](packages/logger/README.md) |
 | `@platform/messaging-contract` | [packages/messaging-contract/README.md](packages/messaging-contract/README.md) |
 | `@platform/rabbitmq-client` | [packages/rabbitmq-client/README.md](packages/rabbitmq-client/README.md) |
+| `@thumbcraft/eval-runner` | [packages/eval-runner/README.md](packages/eval-runner/README.md) |
 
 ---
 
@@ -376,8 +378,11 @@ pnpm --filter frontend dev
 | `pnpm dev` | All apps, parallel |
 | `pnpm build` / `typecheck` / `test` | Turbo pipelines |
 | `pnpm test:prepare` | Ensure `generation_test` / `wallet_test` exist |
-| `pnpm eval:golden` | Real Gemini golden set ([evals/README.md](evals/README.md)) |
-| `pnpm eval:pack` | Zip a proof pack from the latest eval run |
+| `pnpm eval:golden` | Run the full golden eval dataset ([evals/README.md](evals/README.md)) |
+| `pnpm eval:case <caseId>` | Run one golden eval case (+ auto-run prerequisites) |
+| `pnpm eval:report [runId]` | Summarize a stored eval run (`--list`, `--json`) |
+| `pnpm eval:review <runId> <caseId>` | Record manual visual review for a case |
+| `pnpm eval:pack [runId]` | Build a proof pack dir + zip from a run |
 | `pnpm infra:up` / `infra:down` | Compose |
 | `pnpm infra:bootstrap` | RabbitMQ topology helper |
 
@@ -404,8 +409,8 @@ Compose currently **does not** start the Node apps; they run on the host via `pn
 
 ## Testing and evals
 
-- **CI-style unit/integration:** Vitest in gateway, wallet, and generation-worker. Fakes avoid live Gemini. `pnpm test:prepare` then `pnpm test`.
-- **Golden evals:** `pnpm eval:golden` — real provider calls, not CI. See [evals/README.md](evals/README.md).
+- **CI-style unit/integration:** Vitest in gateway, wallet, generation-worker, and eval-runner. Fakes avoid live providers; eval-runner tests are pure. `pnpm test:prepare` then `pnpm test`.
+- **Golden evals:** `pnpm eval:golden` / `pnpm eval:case <caseId>` drive the real public API, validate output structure, and track manual review separately. Not CI; costs provider calls/coins. Reports: `pnpm eval:report`, manual review: `pnpm eval:review`, sharing: `pnpm eval:pack`. See [evals/README.md](evals/README.md).
 - **Fake path:** `FAKE_IMAGE_GENERATION=true` exercises HTTP + billing + jobs without LLM spend.
 
 ---

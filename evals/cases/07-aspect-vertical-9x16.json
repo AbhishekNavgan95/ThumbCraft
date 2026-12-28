@@ -1,6 +1,7 @@
 {
   "id": "07-aspect-vertical-9x16",
-  "feature": "aspectRatio=9:16 (Shorts / Reels / TikTok)",
+  "title": "AspectRatio=9:16 (Shorts / Reels / TikTok)",
+  "category": "aspect-ratio",
   "prompt": "Vertical Shorts cover: a fitness coach mid-jump rope in a bright gym, camera slightly low angle, sweat and motion blur on the rope. Keep the top third relatively clean for a short title overlay.",
   "preferences": {
     "niche": "Fitness",
@@ -15,17 +16,25 @@
     "textStyle": "Minimal",
     "textContent": "30-DAY ABS"
   },
-  "isFirstTurn": true,
-  "modelId": "gemini-3.1-flash-image",
+  "model": {
+    "providerModelId": "gemini-3.1-flash-image"
+  },
   "aspectRatio": "9:16",
   "resolution": "1K",
-  "checks": [
-    { "kind": "has_image_bytes" },
-    { "kind": "min_bytes", "value": 6000 },
-    { "kind": "aspect_ratio", "value": "9:16", "tolerance": 0.08 },
-    {
-      "kind": "human_glance",
-      "description": "Portrait orientation works as a Shorts cover; subject readable on a phone screen"
-    }
-  ]
+  "validation": {
+    "expectedJobStatus": "captured",
+    "expectedMessageStatus": "completed",
+    "requireImageUrl": true,
+    "minBytes": 6000,
+    "requireDecodableImage": true,
+    "minWidth": 512,
+    "minHeight": 512,
+    "aspectRatioTolerance": 0.08,
+    "maxLatencyMs": 180000
+  },
+  "manualReview": {
+    "notes": [
+      "Portrait orientation works as a Shorts cover; subject readable on a phone screen"
+    ]
+  }
 }

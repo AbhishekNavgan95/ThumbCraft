@@ -132,8 +132,9 @@ pnpm --filter @thumbcraft/generation-worker db:seed:models
 pnpm --filter @thumbcraft/generation-worker db:seed:categories
 pnpm --filter @thumbcraft/generation-worker dev
 pnpm --filter @thumbcraft/generation-worker test
-pnpm --filter @thumbcraft/generation-worker eval:golden
 ```
+
+Golden evals are a separate standalone package; run them from the repository root with `pnpm eval:golden` / `pnpm eval:case <caseId>` (see [evals/README.md](../../evals/README.md)).
 
 Seeds: models from `reference/Gemini-models.json`; categories/templates from seed scripts.
 

@@ -11,5 +11,6 @@ Import names use the `@platform/*` scope.
 | Structured logs | `@platform/logger` | [logger](./logger/README.md) |
 | Event schemas | `@platform/messaging-contract` | [messaging-contract](./messaging-contract/README.md) |
 | AMQP client | `@platform/rabbitmq-client` | [rabbitmq-client](./rabbitmq-client/README.md) |
+| Golden eval CLI | `@thumbcraft/eval-runner` | [eval-runner](./eval-runner/README.md) |
 
 Back to the [root README](../README.md).

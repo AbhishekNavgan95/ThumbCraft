@@ -1,6 +1,7 @@
 {
   "id": "11-reference-image-edit",
-  "feature": "referenceImages (image-to-image / multimodal edit)",
+  "title": "ReferenceImages (image-to-image / multimodal edit)",
+  "category": "reference-image",
   "prompt": "Use the attached reference image as the hero product shape. Transform that blue square into a sleek futuristic smartphone standing upright on a reflective black desk, soft studio rim light, cyberpunk city bokeh in the far background. Keep a simple rectangular phone silhouette inspired by the reference block. No text.",
   "preferences": {
     "niche": "Technology",
@@ -13,18 +14,26 @@
     "faceEmphasis": "None",
     "includeText": "No"
   },
-  "isFirstTurn": true,
-  "referenceImage": "fixtures/reference-subject.png",
-  "modelId": "gemini-3.1-flash-image",
+  "model": {
+    "providerModelId": "gemini-3.1-flash-image"
+  },
   "aspectRatio": "16:9",
   "resolution": "1K",
-  "checks": [
-    { "kind": "has_image_bytes" },
-    { "kind": "min_bytes", "value": 6000 },
-    { "kind": "aspect_ratio", "value": "16:9", "tolerance": 0.08 },
-    {
-      "kind": "human_glance",
-      "description": "Output is a phone/product scene clearly influenced by the reference block (not ignoring the attached image)"
-    }
-  ]
+  "referenceImage": "fixtures/reference-subject.png",
+  "validation": {
+    "expectedJobStatus": "captured",
+    "expectedMessageStatus": "completed",
+    "requireImageUrl": true,
+    "minBytes": 6000,
+    "requireDecodableImage": true,
+    "minWidth": 512,
+    "minHeight": 512,
+    "aspectRatioTolerance": 0.08,
+    "maxLatencyMs": 180000
+  },
+  "manualReview": {
+    "notes": [
+      "Output is a phone/product scene clearly influenced by the reference block (not ignoring the attached image)"
+    ]
+  }
 }
